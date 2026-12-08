@@ -296,6 +296,14 @@ def main():
         n = nums[p]
         W = nums[p + 1]
         p += 2
+        # All-fit probe in C: the weight slice sums every item's weight.
+        # Weights are at least 1, so a total at most W means no item is
+        # over W and every value counts (zero values contribute 0), so
+        # the answer is the value slice's sum with no per-item loop.
+        if sum(nums[p:p + 2 * n:2]) <= W:
+            out_lines.append(str(sum(nums[p + 1:p + 2 * n:2])))
+            p += 2 * n
+            continue
         items = []
         app = items.append
         tw = 0
